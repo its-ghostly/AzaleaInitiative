@@ -496,6 +496,37 @@ function App() {
       </header>
 
       <main id="top">
+        <section className="neuro-section" id="neurodivergence">
+          <div className="neuro-intro">
+            <span className="eyebrow">{t('neuro.eyebrow')}</span>
+            <h2 dangerouslySetInnerHTML={{ __html: t('neuro.title') }} />
+            <p>{t('neuro.intro')}</p>
+            <blockquote className="neuro-quote">
+              <p>{t('neuro.quote')}</p>
+              <cite>
+                <a href="https://www.nm.org/healthbeat/healthy-tips/understanding-neurodiversity" target="_blank" rel="noreferrer">
+                  {t('neuro.source')}
+                </a>
+              </cite>
+            </blockquote>
+            <p>{t('neuro.intro2')}</p>
+          </div>
+          <div className="neuro-cards">
+            {([1, 2, 3] as const).map((n) => (
+              <article className="neuro-card" key={n}>
+                <h3>{t(`neuro.card${n}.title`)}</h3>
+                <p>{t(`neuro.card${n}.body`)}</p>
+              </article>
+            ))}
+          </div>
+          <div className="neuro-closing-wrap">
+            <div className="neuro-closing">
+              <strong className="neuro-closing-lead">{t('neuro.closingLead')}</strong>
+              <p>{t('neuro.closing')}</p>
+            </div>
+          </div>
+        </section>
+
         <section className="hero-section">
           <div className="hero-copy">
             <div className="text-panel">
@@ -531,37 +562,6 @@ function App() {
             <span className="scribble two" aria-hidden="true">你好</span>
           </div>
           <div className="scroll-note">{t('hero.scroll')} <ArrowDown size={15} /></div>
-        </section>
-
-        <section className="neuro-section" id="neurodivergence">
-          <div className="neuro-intro">
-            <span className="eyebrow">{t('neuro.eyebrow')}</span>
-            <h2 dangerouslySetInnerHTML={{ __html: t('neuro.title') }} />
-            <p>{t('neuro.intro')}</p>
-            <blockquote className="neuro-quote">
-              <p>{t('neuro.quote')}</p>
-              <cite>
-                <a href="https://www.nm.org/healthbeat/healthy-tips/understanding-neurodiversity" target="_blank" rel="noreferrer">
-                  {t('neuro.source')}
-                </a>
-              </cite>
-            </blockquote>
-            <p>{t('neuro.intro2')}</p>
-          </div>
-          <div className="neuro-cards">
-            {([1, 2, 3] as const).map((n) => (
-              <article className="neuro-card" key={n}>
-                <h3>{t(`neuro.card${n}.title`)}</h3>
-                <p>{t(`neuro.card${n}.body`)}</p>
-              </article>
-            ))}
-          </div>
-          <div className="neuro-closing-wrap">
-            <div className="neuro-closing">
-              <strong className="neuro-closing-lead">{t('neuro.closingLead')}</strong>
-              <p>{t('neuro.closing')}</p>
-            </div>
-          </div>
         </section>
 
         <section className="winter-section" id="winter-program">

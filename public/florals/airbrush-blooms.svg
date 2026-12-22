@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 520" fill="none">
+  <defs>
+    <radialGradient id="petal" cx="50%" cy="95%" r="95%">
+      <stop offset="0" stop-color="#e2557f"/>
+      <stop offset=".45" stop-color="#f294b0"/>
+      <stop offset=".85" stop-color="#fbd3df"/>
+      <stop offset="1" stop-color="#fff0f4" stop-opacity=".3"/>
+    </radialGradient>
+    <radialGradient id="petalLight" cx="50%" cy="95%" r="95%">
+      <stop offset="0" stop-color="#f07fa1"/>
+      <stop offset=".55" stop-color="#f8bccd"/>
+      <stop offset="1" stop-color="#fff2f6" stop-opacity=".3"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd84d"/>
+      <stop offset=".5" stop-color="#ffe58a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4fbfe9"/>
+      <stop offset=".5" stop-color="#74d6bf"/>
+      <stop offset="1" stop-color="#b6e872"/>
+    </linearGradient>
+    <linearGradient id="branch" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fbfa0"/>
+      <stop offset="1" stop-color="#7cc9d9"/>
+    </linearGradient>
+    <filter id="fuzz" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11"/>
+      <feDisplacementMap in="SourceGraphic" scale="6"/>
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="leafSoft" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation=".9"/>
+    </filter>
+
+    <symbol id="leaf" viewBox="0 -14 90 28" overflow="visible">
+      <g filter="url(#leafSoft)">
+        <path d="M0 0 C22 -13 62 -12 90 0 C62 12 22 13 0 0Z" fill="url(#leafGrad)" opacity=".9"/>
+        <path d="M4 0 L84 0" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.2"/>
+      </g>
+    </symbol>
+
+    <symbol id="azalea" viewBox="-60 -60 120 120" overflow="visible">
+      <g filter="url(#fuzz)">
+        <path d="M0 0 C-19 -9 -24 -40 0 -50 C24 -40 19 -9 0 0Z" fill="url(#petal)"/>
+        <path d="M0 0 C-19 -9 -24 -40 0 -50 C24 -40 19 -9 0 0Z" fill="url(#petalLight)" transform="rotate(72)"/>
+        <path d="M0 0 C-19 -9 -24 -40 0 -50 C24 -40 19 -9 0 0Z" fill="url(#petalLight)" transform="rotate(144)"/>
+        <path d="M0 0 C-19 -9 -24 -40 0 -50 C24 -40 19 -9 0 0Z" fill="url(#petalLight)" transform="rotate(216)"/>
+        <path d="M0 0 C-19 -9 -24 -40 0 -50 C24 -40 19 -9 0 0Z" fill="url(#petal)" transform="rotate(288)"/>
+      </g>
+      <g fill="#c8406d" opacity=".55">
+        <circle cx="-4" cy="-18" r="1.6"/><circle cx="3" cy="-22" r="1.4"/><circle cx="-1" cy="-27" r="1.3"/>
+        <circle cx="6" cy="-15" r="1.3"/><circle cx="-7" cy="-24" r="1.1"/>
+      </g>
+      <circle r="9" fill="url(#glow)" filter="url(#soft)"/>
+      <g stroke="#f2a7bd" stroke-width="1.2" stroke-linecap="round">
+        <path d="M0 0 C6 12 14 22 26 30"/>
+        <path d="M0 0 C2 14 6 26 12 38"/>
+        <path d="M0 0 C10 8 22 14 36 16"/>
+        <path d="M0 0 C-2 14 -4 26 -2 36"/>
+        <path d="M0 0 C14 4 26 4 38 0"/>
+      </g>
+      <g fill="#f6c21c">
+        <circle cx="26" cy="30" r="2.6"/><circle cx="12" cy="38" r="2.6"/><circle cx="36" cy="16" r="2.6"/>
+        <circle cx="-2" cy="36" r="2.6"/><circle cx="38" cy="0" r="2.6"/>
+      </g>
+    </symbol>
+
+    <symbol id="bud" viewBox="-20 -36 40 60" overflow="visible">
+      <path d="M0 -32 C12 -24 12 -6 0 4 C-12 -6 -12 -24 0 -32Z" fill="url(#petal)" filter="url(#fuzz)"/>
+      <path d="M-8 2 C-4 10 4 10 8 2 C4 6 -4 6 -8 2Z" fill="url(#leafGrad)"/>
+    </symbol>
+  </defs>
+
+  <g stroke="url(#branch)" stroke-linecap="round" fill="none">
+    <path d="M40 510 C110 430 170 360 220 270 C250 215 280 170 320 120" stroke-width="5"/>
+    <path d="M190 320 C150 280 120 230 115 170" stroke-width="3"/>
+    <path d="M225 262 C270 255 315 262 350 290" stroke-width="3"/>
+    <path d="M120 420 C90 400 70 380 60 350" stroke-width="2.5"/>
+  </g>
+
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(320 120) rotate(-10)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(320 120) rotate(-75)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(320 120) rotate(40) scale(.85)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(115 170) rotate(-120)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(115 170) rotate(-60) scale(.9)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(350 290) rotate(20)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(350 290) rotate(80) scale(.85)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(150 380) rotate(160) scale(1.1)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(150 380) rotate(-150) scale(.9)"/>
+  <use href="#leaf" x="0" y="-14" width="90" height="28" transform="translate(60 350) rotate(-100) scale(.8)"/>
+
+  <use href="#azalea" x="-60" y="-60" width="120" height="120" transform="translate(215 265) rotate(-10) scale(1.45)"/>
+  <use href="#azalea" x="-60" y="-60" width="120" height="120" transform="translate(110 175) rotate(25) scale(1.05)"/>
+  <use href="#azalea" x="-60" y="-60" width="120" height="120" transform="translate(300 330) rotate(50) scale(1.1)"/>
+  <use href="#azalea" x="-60" y="-60" width="120" height="120" transform="translate(130 410) rotate(-35) scale(.95)"/>
+
+  <use href="#bud" x="-20" y="-36" width="40" height="60" transform="translate(330 100) rotate(25)"/>
+  <use href="#bud" x="-20" y="-36" width="40" height="60" transform="translate(62 345) rotate(-40) scale(.9)"/>
+  <use href="#bud" x="-20" y="-36" width="40" height="60" transform="translate(360 290) rotate(70) scale(.85)"/>
+
+  <g fill="#f8cf3a">
+    <circle cx="265" cy="150" r="3.5" opacity=".9"/>
+    <circle cx="380" cy="210" r="2.8" opacity=".8"/>
+    <circle cx="60" cy="230" r="3" opacity=".85"/>
+    <circle cx="250" cy="440" r="3.2" opacity=".8"/>
+    <circle cx="395" cy="430" r="2.4" opacity=".7"/>
+    <circle cx="180" cy="110" r="2.6" opacity=".75"/>
+  </g>
+</svg>

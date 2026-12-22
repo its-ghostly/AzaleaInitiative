@@ -8,7 +8,6 @@ import {
   Flower2,
   HandHeart,
   Heart,
-  Home,
   Mail,
   Megaphone,
   Menu,
@@ -31,6 +30,15 @@ const LONG_TERM_RECRUITMENT_FORM_URL =
 /** Temporary / short-window volunteering — Google Form. */
 const TEMPORARY_RECRUITMENT_FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdExRZcfmxhQAnSO51VaqlRvvwRJsyA1NdUj6ZV_5fTyAA3lQ/viewform'
+
+/** Archived: the Winter Service Intensive fundraising bulletin board (fund.* copy). See docs/ARCHIVED.md. */
+const SHOW_FUNDRAISING_BOARD = false
+
+/** Donation platform — Zeffy. */
+const DONATION_URL = 'https://www.zeffy.com/en-US/donation-form/2027-fundraising-the-azalea-initiative'
+
+/** Flip to true when Winter Service Intensive interest applications reopen (next winter). */
+const WINTER_APPLICATIONS_OPEN = false
 
 /** Winter Service Intensive interest — Google Form. */
 const WINTER_INTEREST_FORM_URL =
@@ -188,13 +196,13 @@ type SitePage = 'home' | 'draw' | 'thank' | 'view' | 'updates' | 'volunteer' | '
 
 const BOARD_MEMBERS = ['anya', 'celine', 'mona', 'matthew', 'fred', 'lillian'] as const
 
+/** The Updates tab is archived: its section and copy are kept, but `?page=updates` is no longer routable. */
 function resolvePage(): SitePage {
   const requested = new URLSearchParams(window.location.search).get('page')
   if (
     requested === 'draw'
     || requested === 'thank'
     || requested === 'view'
-    || requested === 'updates'
     || requested === 'volunteer'
     || requested === 'about'
     || requested === 'events'
@@ -247,9 +255,13 @@ const AZALEA_EVENTS: CalendarEvent[] = [
     datesKey: 'events.winter.dates',
     ctaKey: 'events.winter.cta',
     href: WINTER_PROGRAM_HREF,
-    secondaryCtaKey: 'winter.ctaApply',
-    secondaryHref: WINTER_INTEREST_FORM_URL,
-    secondaryExternal: true,
+    ...(WINTER_APPLICATIONS_OPEN
+      ? {
+          secondaryCtaKey: 'winter.ctaApply',
+          secondaryHref: WINTER_INTEREST_FORM_URL,
+          secondaryExternal: true,
+        }
+      : {}),
   },
 ]
 
@@ -454,17 +466,10 @@ function App() {
       <header className="site-header">
         <div className="header-primary">
           <a className="brand" href="./" aria-label="Azalea Initiative home">
-            <span className="brand-mark"><Flower2 /></span>
+            <img className="brand-logo" src="brand/azalea-logo.jpg" alt="" width={56} height={56} />
             <span>Azalea <em>Initiative</em></span>
           </a>
           <nav className={menuOpen ? 'open' : ''} onClick={() => setMenuOpen(false)} aria-label="Site pages">
-            <a
-              className="nav-home"
-              href="./"
-              aria-current={page === 'home' ? 'page' : undefined}
-            >
-              <Home size={16} aria-hidden="true" /> {t('nav.home')}
-            </a>
             <a href="?page=local" aria-current={page === 'local' ? 'page' : undefined}>{t('nav.local')}</a>
             <a
               className="nav-volunteer"
@@ -473,7 +478,6 @@ function App() {
             >
               {t('nav.volunteer')} <Users size={16} aria-hidden="true" />
             </a>
-            <a href="?page=updates" aria-current={page === 'updates' ? 'page' : undefined}>{t('nav.updates')}</a>
             <a href="?page=about" aria-current={page === 'about' ? 'page' : undefined}>{t('nav.about')}</a>
             <a href="?page=board" aria-current={page === 'board' ? 'page' : undefined}>{t('nav.board')}</a>
             <a href="?page=contact" aria-current={page === 'contact' ? 'page' : undefined}>{t('nav.contact')}</a>
@@ -494,12 +498,14 @@ function App() {
       <main id="top">
         <section className="hero-section">
           <div className="hero-copy">
-            <span className="eyebrow"><Sparkles size={14} /> {t('hero.eyebrow')}</span>
-            <h1 dangerouslySetInnerHTML={{ __html: t('hero.title') }} />
-            <p>{t('hero.body')}</p>
-            <div className="hero-actions">
-              <a className="button primary" href={WINTER_PROGRAM_HREF}>{t('hero.ctaProgram')} <ArrowRight size={18} /></a>
-              <a className="button text-link" href="?page=volunteer">{t('hero.ctaJournal')} <Users size={18} /></a>
+            <div className="text-panel">
+              <span className="eyebrow"><Sparkles size={14} /> {t('hero.eyebrow')}</span>
+              <h1 dangerouslySetInnerHTML={{ __html: t('hero.title') }} />
+              <p>{t('hero.body')}</p>
+              <div className="hero-actions">
+                <a className="button primary" href="?page=volunteer">{t('hero.ctaJournal')} <Users size={18} /></a>
+                <a className="button text-link" href={WINTER_PROGRAM_HREF}>{t('hero.ctaProgram')} <ArrowRight size={18} /></a>
+              </div>
             </div>
           </div>
           <div className="hero-art">
@@ -527,12 +533,45 @@ function App() {
           <div className="scroll-note">{t('hero.scroll')} <ArrowDown size={15} /></div>
         </section>
 
+        <section className="neuro-section" id="neurodivergence">
+          <div className="neuro-intro">
+            <span className="eyebrow">{t('neuro.eyebrow')}</span>
+            <h2 dangerouslySetInnerHTML={{ __html: t('neuro.title') }} />
+            <p>{t('neuro.intro')}</p>
+            <blockquote className="neuro-quote">
+              <p>{t('neuro.quote')}</p>
+              <cite>
+                <a href="https://www.nm.org/healthbeat/healthy-tips/understanding-neurodiversity" target="_blank" rel="noreferrer">
+                  {t('neuro.source')}
+                </a>
+              </cite>
+            </blockquote>
+            <p>{t('neuro.intro2')}</p>
+          </div>
+          <div className="neuro-cards">
+            {([1, 2, 3] as const).map((n) => (
+              <article className="neuro-card" key={n}>
+                <h3>{t(`neuro.card${n}.title`)}</h3>
+                <p>{t(`neuro.card${n}.body`)}</p>
+              </article>
+            ))}
+          </div>
+          <div className="neuro-closing-wrap">
+            <div className="neuro-closing">
+              <strong className="neuro-closing-lead">{t('neuro.closingLead')}</strong>
+              <p>{t('neuro.closing')}</p>
+            </div>
+          </div>
+        </section>
+
         <section className="winter-section" id="winter-program">
           <div className="winter-intro">
             <span className="eyebrow">{t('winter.eyebrow')}</span>
             <h2 dangerouslySetInnerHTML={{ __html: t('winter.title') }} />
             <p>{t('winter.body')}</p>
-            <p className="winter-selectivity">{t('winter.selectivity')}</p>
+            <p className="winter-selectivity">
+              {WINTER_APPLICATIONS_OPEN ? t('winter.selectivity') : t('winter.selectivityClosed')}
+            </p>
             <div className="winter-intro-links">
               <a
                 className="button primary small"
@@ -575,16 +614,26 @@ function App() {
             </article>
           </div>
           <div className="winter-panels">
-            <div>
-              <h3>{t('winter.applyTitle')}</h3>
-              <ul>
-                <li>{t('winter.apply.1')}</li>
-                <li>{t('winter.apply.2')}</li>
-                <li>{t('winter.apply.3')}</li>
-                <li>{t('winter.apply.4')}</li>
-                <li>{t('winter.apply.5')}</li>
-              </ul>
-            </div>
+            {WINTER_APPLICATIONS_OPEN ? (
+              <div>
+                <h3>{t('winter.applyTitle')}</h3>
+                <ul>
+                  <li>{t('winter.apply.1')}</li>
+                  <li>{t('winter.apply.2')}</li>
+                  <li>{t('winter.apply.3')}</li>
+                  <li>{t('winter.apply.4')}</li>
+                  <li>{t('winter.apply.5')}</li>
+                </ul>
+              </div>
+            ) : (
+              <div>
+                <h3>{t('winter.closedTitle')}</h3>
+                <p>{t('winter.closedBody')}</p>
+                <a className="button primary closed-cta" href="?page=local">
+                  {t('winter.ctaJournalClosed')} <Users size={17} />
+                </a>
+              </div>
+            )}
             <div>
               <h3>{t('winter.parentsTitle')}</h3>
               <ul>
@@ -595,17 +644,21 @@ function App() {
               </ul>
             </div>
           </div>
-          <div className="winter-actions">
-            <a
-              className="button primary"
-              href={WINTER_INTEREST_FORM_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t('winter.ctaApply')} <ArrowRight size={17} />
-            </a>
-            <a className="button ghost" href="?page=local">{t('winter.ctaJournal')} <Users size={17} /></a>
-          </div>
+          {WINTER_APPLICATIONS_OPEN ? (
+            <div className="winter-actions">
+              <a
+                className="button primary"
+                href={WINTER_INTEREST_FORM_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t('winter.ctaApply')} <ArrowRight size={17} />
+              </a>
+              <a className="button ghost" href="?page=local">
+                {t('winter.ctaJournal')} <Users size={17} />
+              </a>
+            </div>
+          ) : null}
         </section>
 
         <section className="statement" id="mission">
@@ -872,39 +925,41 @@ function App() {
           </div>
         </section>
 
-        <section className="current-mission-section" id="current-mission">
-          <div className="mission-intro">
-            <span className="eyebrow">{t('fund.eyebrow')}</span>
-            <h2 dangerouslySetInnerHTML={{ __html: t('fund.title') }} />
-            <p>{t('fund.body')}</p>
-          </div>
-          <div className="bulletin-board">
-            <span className="pushpin pin-one"></span>
-            <span className="pushpin pin-two"></span>
-            <span className="tape tape-one"></span>
-            <span className="tape tape-two"></span>
-            <article className="mission-note">
-              <span className="hand-label">{t('fund.note')}</span>
-              <h3>{t('fund.cardTitle')}</h3>
-            </article>
-            <div className="mission-postcard" aria-hidden="true">
-              <div className="postcard-sky"><span>✿</span><span>✿</span><span>✿</span></div>
-              <p>{t('fund.postcard')}</p>
-              <small>{t('fund.route')}</small>
+        {SHOW_FUNDRAISING_BOARD ? (
+          <section className="current-mission-section" id="current-mission">
+            <div className="mission-intro">
+              <span className="eyebrow">{t('fund.eyebrow')}</span>
+              <h2 dangerouslySetInnerHTML={{ __html: t('fund.title') }} />
+              <p>{t('fund.body')}</p>
             </div>
-            <div className="fund-card">
-              <div className="fund-top">
-                <span>{t('fund.goalLabel')}</span>
-                <strong className="fund-goal">$10,000</strong>
-                <p className="fund-purpose">{t('fund.purpose')}</p>
+            <div className="bulletin-board">
+              <span className="pushpin pin-one"></span>
+              <span className="pushpin pin-two"></span>
+              <span className="tape tape-one"></span>
+              <span className="tape tape-two"></span>
+              <article className="mission-note">
+                <span className="hand-label">{t('fund.note')}</span>
+                <h3>{t('fund.cardTitle')}</h3>
+              </article>
+              <div className="mission-postcard" aria-hidden="true">
+                <div className="postcard-sky"><span>✿</span><span>✿</span><span>✿</span></div>
+                <p>{t('fund.postcard')}</p>
+                <small>{t('fund.route')}</small>
               </div>
-              <aside className="fund-status-note" aria-label="Fundraising status">
-                <p className="fund-status-title">{t('fund.statusTitle')}</p>
-                <p>{t('fund.statusBody')}</p>
-              </aside>
+              <div className="fund-card">
+                <div className="fund-top">
+                  <span>{t('fund.goalLabel')}</span>
+                  <strong className="fund-goal">$10,000</strong>
+                  <p className="fund-purpose">{t('fund.purpose')}</p>
+                </div>
+                <aside className="fund-status-note" aria-label="Fundraising status">
+                  <p className="fund-status-title">{t('fund.statusTitle')}</p>
+                  <p>{t('fund.statusBody')}</p>
+                </aside>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         <section className="donation-section" id="donate">
           <div className="donation-heading">
@@ -926,7 +981,9 @@ function App() {
             <aside className="fund-status-note" aria-label="Donation status">
               <p className="fund-status-title">{t('donate.statusTitle')}</p>
               <p>{t('donate.statusBody')}</p>
-              <a className="button primary small" href={WINTER_PROGRAM_HREF}>{t('donate.winterCta')} <ArrowRight size={15} /></a>
+              <a className="button primary small" href={DONATION_URL} target="_blank" rel="noreferrer">
+                {t('donate.cta')} <ArrowRight size={15} />
+              </a>
             </aside>
           </div>
         </section>

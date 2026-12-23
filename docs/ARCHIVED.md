@@ -25,7 +25,7 @@ The "Updates" page (`?page=updates`).
 - **Where:** the updates section and its copy are still in `src/App.tsx`, and the `nav.updates` / `updates.*` keys are still in the translations. The page is just no longer routable or linked.
 - **To revive:**
   1. In `resolvePage()` in `src/App.tsx`, add `|| requested === 'updates'` back to the list of accepted pages, and delete the "Updates tab is archived" comment above it.
-  2. Add the nav link back in the header `<nav>`, after the About link:
+  2. Add the nav link back in the header `<nav>` (for example after the Contact link):
      ```tsx
      <a href="?page=updates" aria-current={page === 'updates' ? 'page' : undefined}>{t('nav.updates')}</a>
      ```
@@ -58,5 +58,6 @@ The applications are closed, and the site says they reopen next winter. Closing 
 
 These were deleted rather than switched off, so reviving them means getting them back from git history or rebuilding them.
 
+- **About tab:** removed from the header. Its "What we believe" section (`.statement`, `#mission`) now lives on the home page, after the Winter Service Intensive. The old `?page=about` link now opens the home page, and the footer's "Our mission" link jumps to `#mission`. The "Connect through art" note (`.quiet-art-section`) that sat under it is still in `src/App.tsx` but hidden on every page. The `nav.about` keys are still in the translations. To bring the tab back, re-add `'about'` to `SitePage` and `resolvePage()`, add the nav link, and restore the `.page-about` rules in `src/App.css` (see git history before this change).
 - **Home nav button:** removed because the logo already links home. To bring it back, see the header `<nav>` in commit `14e64c2` or earlier.
 - **Board openings recruitment (banner, page, and application questions):** removed at your request before it was ever committed, so it is **not** in git history. The drafts only exist in our earlier Grok Build chat. The general recruitment form it was adapted from is in `docs/GENERAL_RECRUITMENT_FORM.md`.

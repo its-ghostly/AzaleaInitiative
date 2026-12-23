@@ -21,7 +21,6 @@ em { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
 .page-home .message-section,
 .page-home .gallery-section,
 .page-home .draw-section,
-.page-home .statement,
 .page-home .quiet-art-section,
 .page-home .donation-section,
 .page-home .contact-section,
@@ -35,32 +34,30 @@ em { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
 .page-view main > section:not(.gallery-section) { display: none; }
 .page-updates main > section:not(.updates-section):not(.guidelines-section) { display: none; }
 .page-volunteer main > section:not(.volunteer-section) { display: none; }
-.page-about main > section:not(.statement):not(.quiet-art-section):not(.donation-section) { display: none; }
 .page-events main > section:not(.events-section) { display: none; }
 .page-local main > section:not(.local-section) { display: none; }
 .page-contact main > section:not(.contact-section) { display: none; }
 .page-board main > section:not(.board-bios-section) { display: none; }
 .page-staff main > section:not(.staff-section) { display: none; }
 .page-status main > section:not(.status-section) { display: none; }
+.page-donate main > section:not(.donation-section) { display: none; }
 .page-draw main,
 .page-thank main,
 .page-view main,
 .page-updates main,
 .page-volunteer main,
-.page-about main,
 .page-events main,
 .page-local main,
 .page-contact main,
 .page-board main,
 .page-staff main,
-.page-status main { min-height: calc(100vh - 250px); }
+.page-status main,
+.page-donate main { min-height: calc(100vh - 250px); }
 .page-home .hero-section { min-height: 0; height: auto; max-height: none; padding-bottom: 48px; }
 .page-home .winter-section { padding-block: 72px 64px; }
 .page-home .current-mission-section { padding-block: 72px 80px; }
 .page-home .scroll-note { display: none; }
-.page-about .statement { padding-block: 110px 56px; }
-.page-about .values { margin-top: 42px; }
-.page-about .donation-section { padding-block: 72px 100px; }
+.page-donate .donation-section { padding-block: 130px 100px; border-top: 0; }
 .coming-soon-badge {
   display: inline-flex;
   align-items: center;
@@ -1720,6 +1717,62 @@ footer { background: var(--cream); color: var(--ink); padding: 70px clamp(25px, 
 .overall-giving-card .fund-status-note {
   max-width: 360px;
 }
+.overall-giving-card { flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; gap: 8px; padding: 0; background: none; }
+.overall-giving-card > div:last-child { text-align: left; }
+.donation-section .overall-giving-card { align-items: center; justify-content: center; }
+.donate-cta-wrap { position: relative; display: grid; place-items: center; padding: 34px 28px; }
+.donate-cta-wrap::before {
+  content: ''; position: absolute; inset: 0; border-radius: 999px; z-index: 0;
+  background: radial-gradient(ellipse at center, rgba(244, 182, 202, .55), rgba(255, 240, 179, .25) 55%, transparent 75%);
+  filter: blur(14px);
+}
+.donate-cta-wrap::after {
+  content: ''; position: absolute; inset: 20px 12px; border-radius: 999px; z-index: 0;
+  border: 1.5px dashed rgba(220, 107, 146, .55);
+}
+.donate-main-cta {
+  position: relative; z-index: 1;
+  border: 3px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 0 0 6px rgba(244, 182, 202, .45), 0 18px 40px rgba(212, 98, 139, .38);
+  transition: transform .25s ease, box-shadow .25s ease;
+  animation: donate-glow 3.2s ease-in-out infinite;
+}
+.donate-main-cta:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 0 9px rgba(244, 182, 202, .55), 0 24px 48px rgba(212, 98, 139, .45); }
+.donate-main-cta svg { flex: 0 0 auto; }
+.donate-petal {
+  position: absolute; z-index: 1; width: 22px; height: 30px; border-radius: 60% 40% 60% 40%;
+  background: linear-gradient(160deg, #f9cfdd, #e98aac); opacity: .85; pointer-events: none;
+}
+.donate-petal.p1 { left: 6px; top: 8px; transform: rotate(-30deg); }
+.donate-petal.p2 { right: 4px; top: 2px; width: 16px; height: 22px; transform: rotate(35deg); opacity: .65; }
+.donate-petal.p3 { right: 22px; bottom: 4px; width: 18px; height: 24px; transform: rotate(150deg); background: linear-gradient(160deg, #fff0b3, #f2bd1d); opacity: .7; }
+@keyframes donate-glow {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(244, 182, 202, .45), 0 18px 40px rgba(212, 98, 139, .38); }
+  50% { box-shadow: 0 0 0 14px rgba(244, 182, 202, .18), 0 18px 46px rgba(212, 98, 139, .5); }
+}
+@media (prefers-reduced-motion: reduce) { .donate-main-cta { animation: none; } }
+.donate-main-cta { font-size: clamp(20px, 2vw, 26px); padding: 24px 64px; gap: 14px; border-radius: 999px; }
+
+.donation-section {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 500px); column-gap: 60px; align-items: center;
+  padding-inline: max(clamp(25px, 7vw, 110px), calc((100% - 1200px) / 2));
+}
+.donation-section .donation-heading { grid-column: 1; grid-row: 1; }
+.donation-section .overall-giving-card { grid-column: 2; grid-row: 1; width: 100%; margin: 0; padding: 0; }
+.donation-section .giving-grid { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+.donation-section .donate-main-cta { padding: 22px 48px; }
+@media (max-width: 900px) {
+  .donation-section { grid-template-columns: minmax(0, 1fr); }
+  .donation-section .overall-giving-card { grid-column: 1; grid-row: 2; margin-top: 36px; }
+  .donation-section .giving-grid { grid-row: 3; }
+}
+
+footer { text-align: center; grid-template-columns: 1fr; justify-items: center; gap: 40px; }
+footer .footer-brand { display: flex; flex-direction: column; align-items: center; }
+footer .footer-social { justify-content: center; }
+footer .footer-links { justify-content: center; text-align: center; }
+footer .footer-links > div { align-items: center; }
+footer .footer-bottom { width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px 28px; text-align: center; }
 
 
 .application-inbox {
@@ -1815,6 +1868,17 @@ em { font-weight: 500; }
 }
 .neuro-section::after { right: -6%; top: -4%; opacity: .5; }
 .winter-section::after { left: -10%; bottom: -10%; opacity: .35; transform: rotate(200deg); }
+.site-shell:not(.page-home) main > section { position: relative; overflow: hidden; isolation: isolate; }
+.site-shell:not(.page-home) main > section::before,
+.site-shell:not(.page-home) main > section::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  aspect-ratio: 420 / 520;
+  background: url('/florals/airbrush-blooms.svg') no-repeat center / contain;
+  -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 45%, transparent 100%);
+}
+.site-shell:not(.page-home) main > section::before { width: min(420px, 38vw); right: -6%; top: 40px; opacity: .45; }
+.site-shell:not(.page-home) main > section::after { width: min(300px, 28vw); left: -8%; bottom: -6%; opacity: .3; transform: rotate(200deg); }
 .neuro-card { background: rgba(255, 255, 255, .78); backdrop-filter: blur(6px); border-color: rgba(220, 107, 146, .16); box-shadow: 0 18px 40px rgba(186, 120, 145, .1); }
 .neuro-quote { border-left-color: transparent; border-image: linear-gradient(180deg, var(--azalea), var(--mist-blue)) 1; }
 .text-panel,
@@ -1872,5 +1936,36 @@ em { font-weight: 500; }
 
 /* Home order: neurodivergence first, then the program hero */
 .page-home .neuro-section { padding-top: 136px; }
+.neuro-closing .neuro-donate { margin-top: 28px; }
 .page-home .hero-section { padding-top: 0; border-top: 1px solid var(--line); }
 @media (max-width: 900px) { .page-home .neuro-section { padding-top: 110px; } }
+
+/* Mission ("What we believe") now lives on the home page */
+.neuro-section .statement { background: none; border-top: 0; padding: 44px 0 0; margin-top: 44px; }
+.statement-panel { max-width: 1180px; margin: 0 auto; padding: 56px clamp(22px, 4vw, 56px) 40px; }
+.statement-panel .values { margin-top: 48px; }
+@media (max-width: 900px) { .statement-panel { padding: 36px 20px 24px; } }
+
+/* Closing donate box: sized to match the intro panel and cards */
+.neuro-closing-wrap { max-width: 880px; margin-top: 44px; }
+.neuro-closing { max-width: 880px; padding: 36px 40px; }
+.neuro-closing-lead { font-size: clamp(30px, 3vw, 40px); line-height: 1.15; margin-bottom: 14px; }
+.neuro-closing p { font-size: 18px; line-height: 1.7; max-width: 640px; }
+.neuro-closing .neuro-donate { margin-top: 24px; }
+@media (max-width: 700px) { .neuro-closing { padding: 28px 22px; } }
+
+/* Volunteer dropdown (Local volunteering + Volunteer journal) */
+.nav-dropdown-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 32px; padding: 0 12px;
+  border: 1px solid rgba(41,54,46,.22); border-radius: 999px; background: rgba(255,255,255,.52);
+  font: inherit; font-style: italic; color: inherit; cursor: pointer; white-space: nowrap;
+}
+.nav-dropdown-toggle:hover, .nav-dropdown.open .nav-dropdown-toggle { color: var(--coral); border-color: var(--coral); background: white; }
+.nav-dropdown.active .nav-dropdown-toggle { border-color: rgba(177,78,120,.35); background: rgba(255,255,255,.82); }
+.nav-dropdown-menu a { white-space: nowrap; }
+@media (max-width: 1100px) {
+  .nav-dropdown { flex-direction: column; align-items: stretch; width: 100%; }
+  .nav-dropdown-toggle { width: 100%; justify-content: flex-start; }
+  .nav-dropdown-menu { position: static; transform: none; width: 100%; min-width: 0; margin-top: 6px; box-shadow: none; border-radius: 20px; }
+  .nav-dropdown-menu a { text-align: left; }
+}

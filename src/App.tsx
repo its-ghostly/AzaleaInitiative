@@ -192,7 +192,7 @@ function volunteerPhotoCredit(id: VolunteerPageId): `volunteer.${VolunteerPageId
   return 'volunteer.ourVolunteers'
 }
 
-type SitePage = 'home' | 'draw' | 'thank' | 'view' | 'updates' | 'volunteer' | 'about' | 'events' | 'local' | 'contact' | 'board' | 'staff' | 'status'
+type SitePage = 'home' | 'draw' | 'thank' | 'view' | 'updates' | 'volunteer' | 'events' | 'local' | 'contact' | 'board' | 'staff' | 'status' | 'donate'
 
 const BOARD_MEMBERS = ['anya', 'celine', 'mona', 'matthew', 'fred', 'lillian'] as const
 
@@ -204,13 +204,13 @@ function resolvePage(): SitePage {
     || requested === 'thank'
     || requested === 'view'
     || requested === 'volunteer'
-    || requested === 'about'
     || requested === 'events'
     || requested === 'local'
     || requested === 'contact'
     || requested === 'board'
     || requested === 'staff'
     || requested === 'status'
+    || requested === 'donate'
   ) {
     return requested
   }
@@ -414,6 +414,7 @@ function App() {
   const [flipDir, setFlipDir] = useState<'forward' | 'back'>('forward')
   const [calendarCursor, setCalendarCursor] = useState(calendarStartFromToday)
   const page = resolvePage()
+  const [volunteerMenuOpen, setVolunteerMenuOpen] = useState(false)
   const calendarCursorValue = monthCursorKey(calendarCursor.year, calendarCursor.monthIndex)
   const canPrevMonth = calendarCursorValue > monthCursorKey(CALENDAR_MIN.year, CALENDAR_MIN.monthIndex)
   const canNextMonth = calendarCursorValue < monthCursorKey(CALENDAR_MAX.year, CALENDAR_MAX.monthIndex)
@@ -449,6 +450,18 @@ function App() {
     return () => window.cancelAnimationFrame(frame)
   }, [page])
 
+  useEffect(() => {
+    if (!volunteerMenuOpen) return
+    const close = () => setVolunteerMenuOpen(false)
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') close() }
+    document.addEventListener('click', close)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('click', close)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [volunteerMenuOpen])
+
   const turnVolunteerPage = (next: number) => {
     setFlipDir(next > volunteerPage ? 'forward' : 'back')
     setVolunteerPage(next)
@@ -470,15 +483,25 @@ function App() {
             <span>Azalea <em>Initiative</em></span>
           </a>
           <nav className={menuOpen ? 'open' : ''} onClick={() => setMenuOpen(false)} aria-label="Site pages">
-            <a href="?page=local" aria-current={page === 'local' ? 'page' : undefined}>{t('nav.local')}</a>
-            <a
-              className="nav-volunteer"
-              href="?page=volunteer"
-              aria-current={page === 'volunteer' ? 'page' : undefined}
+            <a href="?page=donate" aria-current={page === 'donate' ? 'page' : undefined}>{t('nav.donate')}</a>
+            <div
+              className={`nav-dropdown${volunteerMenuOpen ? ' open' : ''}${page === 'local' || page === 'volunteer' ? ' active' : ''}`}
+              onClick={(event) => event.stopPropagation()}
             >
-              {t('nav.volunteer')} <Users size={16} aria-hidden="true" />
-            </a>
-            <a href="?page=about" aria-current={page === 'about' ? 'page' : undefined}>{t('nav.about')}</a>
+              <button
+                type="button"
+                className="nav-dropdown-toggle"
+                aria-haspopup="true"
+                aria-expanded={volunteerMenuOpen}
+                onClick={() => setVolunteerMenuOpen((open) => !open)}
+              >
+                {t('nav.volunteerMenu')} <span className="nav-caret" aria-hidden="true" />
+              </button>
+              <div className="nav-dropdown-menu" hidden={!volunteerMenuOpen}>
+                <a href="?page=local" aria-current={page === 'local' ? 'page' : undefined}>{t('nav.local')}</a>
+                <a href="?page=volunteer" aria-current={page === 'volunteer' ? 'page' : undefined}>{t('nav.volunteer')}</a>
+              </div>
+            </div>
             <a href="?page=board" aria-current={page === 'board' ? 'page' : undefined}>{t('nav.board')}</a>
             <a href="?page=contact" aria-current={page === 'contact' ? 'page' : undefined}>{t('nav.contact')}</a>
             <a href="?page=events" aria-current={page === 'events' ? 'page' : undefined}>{t('nav.events')}</a>
@@ -519,10 +542,40 @@ function App() {
               </article>
             ))}
           </div>
+          <div className="statement" id="mission">
+            <div className="statement-panel text-panel">
+              <span className="eyebrow centered">{t('mission.eyebrow')}</span>
+              <h2 dangerouslySetInnerHTML={{ __html: t('mission.title') }} />
+              <p>{t('mission.body')}</p>
+              <div className="values">
+                <article>
+                  <span>01</span>
+                  <Heart />
+                  <h3>{t('mission.v1.title')}</h3>
+                  <p>{t('mission.v1.body')}</p>
+                </article>
+                <article>
+                  <span>02</span>
+                  <HandHeart />
+                  <h3>{t('mission.v2.title')}</h3>
+                  <p>{t('mission.v2.body')}</p>
+                </article>
+                <article>
+                  <span>03</span>
+                  <Sparkles />
+                  <h3>{t('mission.v3.title')}</h3>
+                  <p>{t('mission.v3.body')}</p>
+                </article>
+              </div>
+            </div>
+          </div>
           <div className="neuro-closing-wrap">
             <div className="neuro-closing">
               <strong className="neuro-closing-lead">{t('neuro.closingLead')}</strong>
               <p>{t('neuro.closing')}</p>
+              <a className="button primary neuro-donate" href={DONATION_URL} target="_blank" rel="noreferrer">
+                {t('neuro.donateCta')} <HandHeart size={17} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
@@ -659,32 +712,6 @@ function App() {
               </a>
             </div>
           ) : null}
-        </section>
-
-        <section className="statement" id="mission">
-          <span className="eyebrow centered">{t('mission.eyebrow')}</span>
-          <h2 dangerouslySetInnerHTML={{ __html: t('mission.title') }} />
-          <p>{t('mission.body')}</p>
-          <div className="values">
-            <article>
-              <span>01</span>
-              <Heart />
-              <h3>{t('mission.v1.title')}</h3>
-              <p>{t('mission.v1.body')}</p>
-            </article>
-            <article>
-              <span>02</span>
-              <HandHeart />
-              <h3>{t('mission.v2.title')}</h3>
-              <p>{t('mission.v2.body')}</p>
-            </article>
-            <article>
-              <span>03</span>
-              <Sparkles />
-              <h3>{t('mission.v3.title')}</h3>
-              <p>{t('mission.v3.body')}</p>
-            </article>
-          </div>
         </section>
 
         <section className="quiet-art-section" id="connect">
@@ -973,18 +1000,14 @@ function App() {
             <article><span><Users /></span><h3>{t('donate.g3.title')}</h3><p>{t('donate.g3.body')}</p></article>
           </div>
           <div className="overall-giving-card">
-            <div>
-              <span className="eyebrow">{t('donate.fundEyebrow')}</span>
-              <h3>{t('donate.fundTitle')}</h3>
-              <p>{t('donate.fundBody')}</p>
-            </div>
-            <aside className="fund-status-note" aria-label="Donation status">
-              <p className="fund-status-title">{t('donate.statusTitle')}</p>
-              <p>{t('donate.statusBody')}</p>
-              <a className="button primary small" href={DONATION_URL} target="_blank" rel="noreferrer">
-                {t('donate.cta')} <ArrowRight size={15} />
+            <div className="donate-cta-wrap">
+              <span className="donate-petal p1" aria-hidden="true" />
+              <span className="donate-petal p2" aria-hidden="true" />
+              <span className="donate-petal p3" aria-hidden="true" />
+              <a className="button primary donate-main-cta" href={DONATION_URL} target="_blank" rel="noreferrer">
+                <HandHeart size={30} aria-hidden="true" /> {t('donate.cta')} <ArrowRight size={26} aria-hidden="true" />
               </a>
-            </aside>
+            </div>
           </div>
         </section>
         <section className="events-section" id="events">
@@ -1146,8 +1169,8 @@ function App() {
           <p>{t('footer.tagline')}</p>
         </div>
         <div className="footer-links">
-          <div><strong>{t('footer.explore')}</strong><a href={WINTER_PROGRAM_HREF}>{t('hero.ctaProgram')}</a><a href="?page=events">{t('nav.events')}</a><a href="?page=about">{t('footer.mission')}</a><a href="?page=board">{t('nav.board')}</a></div>
-          <div><strong>{t('footer.involved')}</strong><a href="?page=local">{t('nav.local')}</a><a href="?page=volunteer">{t('footer.volunteer')}</a><a href="?page=contact">{t('nav.contact')}</a><a href="?page=about#donate">{t('footer.donate')}</a></div>
+          <div><strong>{t('footer.explore')}</strong><a href={WINTER_PROGRAM_HREF}>{t('hero.ctaProgram')}</a><a href="?page=events">{t('nav.events')}</a><a href="./#mission">{t('footer.mission')}</a><a href="?page=board">{t('nav.board')}</a></div>
+          <div><strong>{t('footer.involved')}</strong><a href="?page=local">{t('nav.local')}</a><a href="?page=volunteer">{t('footer.volunteer')}</a><a href="?page=contact">{t('nav.contact')}</a><a href="?page=donate">{t('footer.donate')}</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 Azalea Initiative</span><span>{t('footer.care')}</span></div>
       </footer>

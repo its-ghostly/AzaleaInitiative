@@ -31,6 +31,15 @@ const LONG_TERM_RECRUITMENT_FORM_URL =
 const TEMPORARY_RECRUITMENT_FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdExRZcfmxhQAnSO51VaqlRvvwRJsyA1NdUj6ZV_5fTyAA3lQ/viewform'
 
+/**
+ * Hidden until launch: the "Hsiang Yuan's History" page (?page=history) with the founder interview (hy.* copy),
+ * reached from the "Learn more about Hsiang Yuan's History" button in the winter hero and a footer link.
+ * Fill in HY_FOUNDER_PHOTO and the hy.* text in src/i18n/translations.ts, then set this to true.
+ */
+const SHOW_HY_FOUNDER = false
+/** Path inside /public, for example 'brand/hy-founder.jpg'. Leave empty to show a placeholder frame. */
+const HY_FOUNDER_PHOTO = ''
+
 /** Archived: the Winter Service Intensive fundraising bulletin board (fund.* copy). See docs/ARCHIVED.md. */
 const SHOW_FUNDRAISING_BOARD = false
 
@@ -192,7 +201,7 @@ function volunteerPhotoCredit(id: VolunteerPageId): `volunteer.${VolunteerPageId
   return 'volunteer.ourVolunteers'
 }
 
-type SitePage = 'home' | 'draw' | 'thank' | 'view' | 'updates' | 'volunteer' | 'events' | 'local' | 'contact' | 'board' | 'staff' | 'status' | 'donate'
+type SitePage = 'home' | 'draw' | 'thank' | 'view' | 'updates' | 'volunteer' | 'events' | 'local' | 'contact' | 'board' | 'staff' | 'status' | 'donate' | 'history'
 
 const BOARD_MEMBERS = ['anya', 'celine', 'mona', 'matthew', 'fred', 'lillian'] as const
 
@@ -211,6 +220,7 @@ function resolvePage(): SitePage {
     || requested === 'staff'
     || requested === 'status'
     || requested === 'donate'
+    || (requested === 'history' && SHOW_HY_FOUNDER)
   ) {
     return requested
   }
@@ -583,12 +593,16 @@ function App() {
         <section className="hero-section">
           <div className="hero-copy">
             <div className="text-panel">
+              <p className="hero-note">{t('hero.note')}</p>
               <span className="eyebrow"><Sparkles size={14} /> {t('hero.eyebrow')}</span>
               <h1 dangerouslySetInnerHTML={{ __html: t('hero.title') }} />
               <p>{t('hero.body')}</p>
               <div className="hero-actions">
                 <a className="button primary" href="?page=volunteer">{t('hero.ctaJournal')} <Users size={18} /></a>
                 <a className="button text-link" href={WINTER_PROGRAM_HREF}>{t('hero.ctaProgram')} <ArrowRight size={18} /></a>
+                {SHOW_HY_FOUNDER ? (
+                  <a className="button ghost" href="?page=history">{t('hero.ctaHistory')} <ArrowRight size={18} /></a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -616,6 +630,33 @@ function App() {
           </div>
           <div className="scroll-note">{t('hero.scroll')} <ArrowDown size={15} /></div>
         </section>
+
+        {SHOW_HY_FOUNDER ? (
+          <section className="hy-section" id="hsiang-yuan-founder">
+            <a className="hy-back" href="./#winter-program">{t('hy.back')}</a>
+            <div className="hy-panel text-panel">
+              <figure className="hy-photo">
+                {HY_FOUNDER_PHOTO ? (
+                  <img src={HY_FOUNDER_PHOTO} alt={t('hy.photoAlt')} />
+                ) : (
+                  <div className="hy-photo-placeholder" aria-hidden="true">{t('hy.photoPlaceholder')}</div>
+                )}
+                <figcaption>{t('hy.caption')}</figcaption>
+              </figure>
+              <div className="hy-copy">
+                <span className="eyebrow">{t('hy.eyebrow')}</span>
+                <h2 dangerouslySetInnerHTML={{ __html: t('hy.title') }} />
+                <h3>{t('hy.historyTitle')}</h3>
+                <p>{t('hy.historyBody')}</p>
+                <h3>{t('hy.interviewTitle')}</h3>
+                <blockquote className="hy-quote">
+                  <p className="hy-question">{t('hy.q1')}</p>
+                  <p>{t('hy.a1')}</p>
+                </blockquote>
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section className="winter-section" id="winter-program">
           <div className="winter-intro">
@@ -1169,7 +1210,7 @@ function App() {
           <p>{t('footer.tagline')}</p>
         </div>
         <div className="footer-links">
-          <div><strong>{t('footer.explore')}</strong><a href={WINTER_PROGRAM_HREF}>{t('hero.ctaProgram')}</a><a href="?page=events">{t('nav.events')}</a><a href="./#mission">{t('footer.mission')}</a><a href="?page=board">{t('nav.board')}</a></div>
+          <div><strong>{t('footer.explore')}</strong><a href={WINTER_PROGRAM_HREF}>{t('hero.ctaProgram')}</a><a href="?page=events">{t('nav.events')}</a><a href="./#mission">{t('footer.mission')}</a>{SHOW_HY_FOUNDER ? <a href="?page=history">{t('hero.ctaHistory')}</a> : null}<a href="?page=board">{t('nav.board')}</a></div>
           <div><strong>{t('footer.involved')}</strong><a href="?page=local">{t('nav.local')}</a><a href="?page=volunteer">{t('footer.volunteer')}</a><a href="?page=contact">{t('nav.contact')}</a><a href="?page=donate">{t('footer.donate')}</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 Azalea Initiative</span><span>{t('footer.care')}</span></div>

@@ -47,6 +47,14 @@ The applications are closed, and the site says they reopen next winter. Closing 
 - **Where:** the `src/components/CommunityAccount.tsx` component still exists. It was removed from the header in commit `8809c88` ("Hide the header Sign in control until the art platform is ready").
 - **To revive:** re-import it in `src/App.tsx` (`import CommunityAccount from './components/CommunityAccount'`) and put `<CommunityAccount />` back in `.header-right`, between `<LanguageSwitch />` and the menu button.
 
+### Hsiang Yuan history and founder interview (own page)
+
+A "Hsiang Yuan's History" page (`?page=history`) with the founder's photo, a short history of 香園, and an interview excerpt, to build credibility for the winter program. People reach it from a "Learn more about Hsiang Yuan's History" button in the winter hero and a footer link. It is built but switched off until the real content is ready, so neither the button nor the page shows on the live site.
+
+- **Where:** the `hy-section` in `src/App.tsx`, the hero button next to "Explore the winter program", and the footer link. All three are switched on and off by `SHOW_HY_FOUNDER`. While it is off, `?page=history` opens the home page.
+- **Copy:** the `hy.*` keys in `src/i18n/translations.ts` (EN / 繁中 / 简中). Right now they are placeholders ("Coming soon").
+- **To launch:** put the founder's photo in `public/` and set `HY_FOUNDER_PHOTO` (for example `'brand/hy-founder.jpg'`), write the real history and interview answers in the `hy.*` keys, get Hsiang Yuan's permission for the photo and quotes, then set `SHOW_HY_FOUNDER = true`. Add more questions by copying the `hy.q1` / `hy.a1` pattern.
+
 ### Art platform pages (draw / thank-you notes / gallery)
 
 - **Where:** `?page=draw`, `?page=thank` and `?page=view` currently render `ComingSoonPanel` in place of the real tools. `src/components/DrawingStudio.tsx` is still in the repo. Design notes are in `docs/DRAWING_STUDIO_DESIGN.md` and `docs/COMMUNITY_PLATFORM_DESIGN.md`.
